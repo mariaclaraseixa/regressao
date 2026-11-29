@@ -1,6 +1,6 @@
 # Previsão do preço de veículos usados com regressão
 
-Trabalho da disciplina do Prof. Pablo Andretta Jaskowiak (UFSC, Centro Tecnológico de Joinville).
+Trabalho da disciplina Sistemas Inteligentes 
 
 **Autores:** Maria Clara Seixa Scheffel e Miguel Bochi Barros
 
