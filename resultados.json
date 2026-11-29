@@ -1,0 +1,208 @@
+{
+  "info": {
+    "n_train_bruto": 8685,
+    "n_test_bruto": 17162,
+    "out_train": 766,
+    "out_test": 801,
+    "n_train": 7414,
+    "n_test": 8088,
+    "assoc": {
+      "Radio_AM_FM": 0.0007,
+      "Couro": 0.0007,
+      "Tração": 0.0008,
+      "Rodas": 0.0011,
+      "Portas": 0.0028,
+      "Cilindros": 0.0061,
+      "Classificacao_Veiculo": 0.0062,
+      "Historico_troca_oleo": 0.0079,
+      "Lavagem_dias": 0.0101,
+      "Cor": 0.0128,
+      "Adesivos_personalizados": 0.0134,
+      "Codigo_concessionaria": 0.0232,
+      "Numero_proprietarios": 0.0255,
+      "Categoria": 0.0441,
+      "Debitos": 0.0458,
+      "Airbags": 0.0473,
+      "Combustivel": 0.0594,
+      "Tipo_cambio": 0.0606,
+      "Fabricante": 0.1048,
+      "Volume_motor": 0.1056,
+      "Turbo": 0.1702,
+      "Km": 0.222,
+      "Modelo": 0.3199,
+      "Idade": 0.3644
+    },
+    "corr_vol_cil": 0.685,
+    "n_modelos": 992,
+    "n_fabric": 59,
+    "km_na": 0.101,
+    "removidos": [
+      "Codigo_concessionaria",
+      "Adesivos_personalizados",
+      "Lavagem_dias",
+      "Numero_proprietarios",
+      "Historico_troca_oleo",
+      "Radio_AM_FM"
+    ],
+    "num": [
+      "Idade",
+      "Volume_motor",
+      "Turbo",
+      "Km",
+      "Cilindros",
+      "Airbags",
+      "Debitos",
+      "Rodas"
+    ],
+    "cat": [
+      "Fabricante",
+      "Modelo",
+      "Categoria",
+      "Couro",
+      "Combustivel",
+      "Tipo_cambio",
+      "Tração",
+      "Portas",
+      "Cor",
+      "Classificacao_Veiculo"
+    ],
+    "subsets_mae_rf": {
+      "todos": 5747,
+      "filtro_eta": 5773,
+      "selecionado": 5477
+    },
+    "erro_quintil": [
+      45.1,
+      18.3,
+      16.2,
+      14.2,
+      20.0
+    ],
+    "importancia": {
+      "Portas": 4.0,
+      "Rodas": 12.0,
+      "Classificacao_Veiculo": 122.0,
+      "Cilindros": 164.0,
+      "Cor": 185.0,
+      "Turbo": 210.0,
+      "Combustivel": 315.0,
+      "Fabricante": 444.0,
+      "Categoria": 488.0,
+      "Tração": 558.0,
+      "Couro": 610.0,
+      "Km": 830.0,
+      "Volume_motor": 1055.0,
+      "Debitos": 1426.0,
+      "Tipo_cambio": 1516.0,
+      "Modelo": 1533.0,
+      "Airbags": 3622.0,
+      "Idade": 4534.0
+    }
+  },
+  "teste": {
+    "Baseline (mediana)": {
+      "RMSE": 19185.76864170154,
+      "MAE": 11819.246538081108,
+      "MdAPE": 52.04008589835362,
+      "R2": -0.051445536082479926
+    },
+    "Baseline (média)": {
+      "RMSE": 18710.536194266293,
+      "MAE": 12422.245407744376,
+      "MdAPE": 56.126781852564335,
+      "R2": -1.9392611392277104e-06
+    },
+    "Ridge": {
+      "RMSE": 15655.387160275348,
+      "MAE": 9093.767670600659,
+      "MdAPE": 40.57038989706104,
+      "R2": 0.2999065734377979
+    },
+    "KNN": {
+      "RMSE": 13208.214360362448,
+      "MAE": 6680.540122500373,
+      "MdAPE": 25.870558161143954,
+      "R2": 0.5016705052403361
+    },
+    "RandomForest": {
+      "RMSE": 10985.999439700126,
+      "MAE": 5116.665638661671,
+      "MdAPE": 19.43598904330933,
+      "R2": 0.6552474235613434
+    },
+    "HistGB": {
+      "RMSE": 10340.45421617997,
+      "MAE": 5345.940378241341,
+      "MdAPE": 21.884922769904247,
+      "R2": 0.6945728726374494
+    }
+  },
+  "cv": {
+    "Ridge": {
+      "MAE_cv": 9086.14693128555,
+      "MAE_cv_sd": 173.92847848909983,
+      "R2_cv": 0.2898693472123243,
+      "params": {
+        "alpha": 100
+      },
+      "fold_mae": [
+        9325.979286508827,
+        8907.134696026746,
+        8908.25503933329,
+        9036.997595352677,
+        9252.368039206209
+      ]
+    },
+    "KNN": {
+      "MAE_cv": 7120.369643189377,
+      "MAE_cv_sd": 254.40380926074607,
+      "R2_cv": 0.41930788965139626,
+      "params": {
+        "n_neighbors": 5,
+        "weights": "distance"
+      },
+      "fold_mae": [
+        7397.482181121102,
+        7069.9433517238085,
+        6872.672245535456,
+        6828.6355901437355,
+        7433.114847422785
+      ]
+    },
+    "RandomForest": {
+      "MAE_cv": 5473.420541673124,
+      "MAE_cv_sd": 195.92271920974227,
+      "R2_cv": 0.587292157728813,
+      "params": {
+        "max_features": 0.6,
+        "min_samples_leaf": 1,
+        "n_estimators": 300
+      },
+      "fold_mae": [
+        5685.928563580168,
+        5639.666133709813,
+        5314.024519540863,
+        5177.106627351839,
+        5550.376864182933
+      ]
+    },
+    "HistGB": {
+      "MAE_cv": 5647.172305743768,
+      "MAE_cv_sd": 263.39026460327267,
+      "R2_cv": 0.614126126500709,
+      "params": {
+        "learning_rate": 0.03,
+        "max_iter": 600,
+        "max_leaf_nodes": 63
+      },
+      "fold_mae": [
+        5964.227532954536,
+        5881.174866244873,
+        5262.251447159201,
+        5442.39489526249,
+        5685.812787097741
+      ]
+    }
+  },
+  "melhor": "RandomForest"
+}
